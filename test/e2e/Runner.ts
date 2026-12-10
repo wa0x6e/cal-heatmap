@@ -61,9 +61,9 @@ const Runner = (
         ...customCapabilities,
         'bstack:options': {
           projectName: 'Testing CalHeatmap and d3js on browsers matrix',
-          local: false,
           // timezone: 'Paris',
           ...customCapabilities['bstack:options'],
+          local: true,
         },
       };
 
@@ -84,10 +84,8 @@ const Runner = (
     }, 20000);
 
     beforeEach(async () => {
-      let prefix = 'https://cal-heatmap.com/tests/';
-      if (process.env.LOCAL === '1') {
-        prefix = 'http://localhost:3003/test/e2e/';
-      }
+      // BrowserStack uses the local tunnel started by global setup.
+      const prefix = 'http://localhost:3003/test/e2e/';
 
       await driver.get(`${prefix}${file}`);
       await driver.executeScript(
