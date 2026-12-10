@@ -1,6 +1,6 @@
 {
   "name": "cal-heatmap",
-  "version": "4.2.4",
+  "version": "4.2.5",
   "description": "Cal-Heatmap is a javascript module to create calendar heatmap to visualize time series data",
   "keywords": [
     "calendar",
@@ -108,7 +108,7 @@
     "type": "git",
     "url": "https://github.com/wa0x6e/cal-heatmap.git"
   },
-  "homepage": "https://cal-heatmap.com",
+  "homepage": "https://wa0x6e.github.io/cal-heatmap-doc/",
   "author": {
     "name": "Wan Qi Chen",
     "url": "http://www.kamisama.me"

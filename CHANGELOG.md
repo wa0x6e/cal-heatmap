@@ -209,7 +209,7 @@ This migration required further tests, to ensure listed browser support is met.
 ## v4.0.0-beta.1 [2023-01-02]
 
 V4 is a complete rewrite from the ground up.
-See the [Migration guide](https://cal-heatmap.com/migrate_from_v3.html) if migrating from v3.x
+See the [Migration guide](https://wa0x6e.github.io/cal-heatmap-doc/docs/migrate_from_v3) if migrating from v3.x
 
 ### Features
 
