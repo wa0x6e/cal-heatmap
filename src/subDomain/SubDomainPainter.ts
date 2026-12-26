@@ -39,11 +39,25 @@ export default class SubDomainPainter {
       );
 
     const {
+      date: { highlight },
       subDomain: {
-        radius, width, height, sort,
+        radius, width, height, sort, type,
       },
     } = this.calendar.options.options;
     const evt = this.calendar.eventEmitter;
+    const { extractUnit } = this.calendar.templateCollection.get(type);
+    const highlights = new Set(highlight.map((d) => extractUnit(+d)));
+    const classname = (suffix: string) => {
+      const base = `${SUBDOMAIN_SELECTOR.slice(1)}-${suffix}`;
+      return (d: SubDomain) => (
+        highlights.size && highlights.has(extractUnit(d.t)) ?
+          `${SUBDOMAIN_HIGHLIGHT_CLASSNAME} ${base}` :
+          base
+      );
+    };
+
+    const bgClass = classname('bg');
+    const textClass = classname('text');
 
     subDomainSvgGroup
       .selectAll('g')
@@ -66,9 +80,7 @@ export default class SubDomainPainter {
           .append('g')
           .call((selection: any) => selection
             .insert('rect')
-            .attr('class', (d: SubDomain) =>
-            // eslint-disable-next-line implicit-arrow-linebreak
-              this.#classname(d.t, `${SUBDOMAIN_SELECTOR.slice(1)}-bg`))
+            .attr('class', bgClass)
             .attr('width', width)
             .attr('height', height)
             .attr('x', (d: SubDomain) => this.#getX(d))
@@ -84,12 +96,10 @@ export default class SubDomainPainter {
               evt.emit('mouseout', ev, d.t, d.v))
             .attr('rx', radius > 0 ? radius : null)
             .attr('ry', radius > 0 ? radius : null))
-          .call((selection: any) => this.#appendText(selection)),
+          .call((selection: any) => this.#appendText(selection, textClass)),
         (update: any) => update
           .selectAll('rect')
-          .attr('class', (d: SubDomain) =>
-          // eslint-disable-next-line implicit-arrow-linebreak
-            this.#classname(d.t, `${SUBDOMAIN_SELECTOR.slice(1)}-bg`))
+          .attr('class', bgClass)
           .attr('width', width)
           .attr('height', height)
           .attr('x', (d: SubDomain) => this.#getX(d))
@@ -127,33 +137,7 @@ export default class SubDomainPainter {
       });
   }
 
-  /**
-   * Return a classname if the specified date should be highlighted
-   *
-   * @param  {number} timestamp Unix timestamp of the current subDomain
-   * @return {String} the highlight class
-   */
-  #classname(timestamp: Timestamp, ...otherClasses: string[]): string {
-    const {
-      date: { highlight },
-      subDomain: { type },
-    } = this.calendar.options.options;
-    let classname = '';
-
-    if (highlight.length > 0) {
-      highlight.forEach((d) => {
-        const unitFn = this.calendar.templateCollection.get(type).extractUnit;
-
-        if (unitFn(+d) === unitFn(timestamp)) {
-          classname = SUBDOMAIN_HIGHLIGHT_CLASSNAME;
-        }
-      });
-    }
-
-    return [classname, ...otherClasses].join(' ').trim();
-  }
-
-  #appendText(elem: any) {
+  #appendText(elem: any, textClass: (d: SubDomain) => string) {
     const { width, height, label } = this.calendar.options.options.subDomain;
 
     if (!label) {
@@ -162,9 +146,7 @@ export default class SubDomainPainter {
 
     return elem
       .append('text')
-      .attr('class', (d: SubDomain) =>
-        // eslint-disable-next-line implicit-arrow-linebreak
-        this.#classname(d.t, `${SUBDOMAIN_SELECTOR.slice(1)}-text`))
+      .attr('class', textClass)
       .attr('x', (d: SubDomain) => this.#getX(d) + width / 2)
       .attr('y', (d: SubDomain) => this.#getY(d) + height / 2)
       .attr('text-anchor', 'middle')

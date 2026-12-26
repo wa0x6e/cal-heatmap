@@ -21,6 +21,22 @@ describe('Methods', () => {
   });
 
   describe('paint()', () => {
+    it('reads each highlight date once per paint', async () => {
+      const date = new Date(2023, 0, 15, 12);
+      const valueOf = jest.spyOn(date, 'valueOf');
+
+      await cal.paint({
+        animationDuration: 0,
+        range: 1,
+        domain: { type: 'month' },
+        subDomain: { type: 'day' },
+        date: { start: new Date(2023, 0, 1), highlight: [date] },
+      });
+
+      expect(document.querySelectorAll('rect.highlight')).toHaveLength(1);
+      expect(valueOf).toHaveBeenCalledTimes(1);
+    });
+
     it('returns a Promise', () => {
       expect(cal.paint()).toBeInstanceOf(Promise);
     });
