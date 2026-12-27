@@ -25,6 +25,19 @@ describe('Methods', () => {
       expect(cal.paint()).toBeInstanceOf(Promise);
     });
 
+    it('updates the theme on the existing calendar', async () => {
+      await cal.paint({ theme: 'light', animationDuration: 0, range: 1 });
+      const root = document.querySelector('.ch-container');
+      expect(root?.getAttribute('data-theme')).toBe('light');
+
+      await cal.paint({ theme: 'dark' });
+      expect(root?.getAttribute('data-theme')).toBe('dark');
+
+      await cal.paint({ theme: 'light' });
+      expect(root?.getAttribute('data-theme')).toBe('light');
+      expect(document.querySelectorAll('.ch-container')).toHaveLength(1);
+    });
+
     it('returns a rejected Promise on options critical error', async () => {
       // @ts-ignore
       await expect(cal.paint({ domain: { type: 'hello' } })).rejects.toThrow();
