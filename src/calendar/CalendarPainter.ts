@@ -38,11 +38,11 @@ export default class CalendarPainter {
     if (!this.root) {
       this.root = select(itemSelector)
         .append('svg')
-        .attr('data-theme', theme)
         .attr('class', CALENDAR_CONTAINER_SELECTOR.slice(1));
       this.domainsContainerPainter.setup();
     }
 
+    this.root.attr('data-theme', theme);
     this.calendar.pluginManager.setupAll();
 
     return true;
