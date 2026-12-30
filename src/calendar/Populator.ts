@@ -1,4 +1,3 @@
-import isFunction from 'lodash-es/isFunction';
 import { hcl } from 'd3-color';
 import { normalizedScale, applyScaleStyle } from '../helpers/ScaleHelper';
 
@@ -33,7 +32,7 @@ export default class Populator {
               hcl(colorScale?.apply(d.v)).l > 60 ? '#000' : '#fff';
             let color = subDomain.color || (d.v ? defaultColor : null);
 
-            if (isFunction(color)) {
+            if (typeof color === 'function') {
               color = color(d.t, d.v, colorScale?.apply(d.v));
             }
 
