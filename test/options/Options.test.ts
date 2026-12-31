@@ -53,6 +53,11 @@ describe('Options', () => {
       options = new Options(preProcessors);
     });
 
+    it('allows opting out of the default theme', () => {
+      options.init({ theme: null });
+      expect(options.options.theme).toBeNull();
+    });
+
     it('runs the preProcessor before setting the key if necessary', () => {
       options.init({ range: -5 });
       expect(options.options.range).toBe(1);

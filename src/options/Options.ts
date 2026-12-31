@@ -122,7 +122,8 @@ export type OptionsType = {
   scale?: ScaleOptions;
   animationDuration: number;
   verticalOrientation: boolean;
-  theme: 'light' | 'dark';
+  /** Pass null on the first paint to omit the SVG data-theme attribute. */
+  theme: 'light' | 'dark' | null;
 };
 
 type InternalOptionsType = {

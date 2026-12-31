@@ -11,6 +11,7 @@ expectType<CalHeatmap>(cal);
 expectType<Promise<unknown>>(cal.paint());
 expectType<Promise<unknown>>(cal.paint({}));
 expectType<Promise<unknown>>(cal.paint({ range: 3 }));
+expectType<Promise<unknown>>(cal.paint({ theme: null }));
 expectType<Promise<unknown>>(cal.paint({}, []));
 
 expectType<Promise<unknown>>(cal.next());
